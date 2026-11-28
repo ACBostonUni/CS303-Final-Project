@@ -7,7 +7,7 @@ const HeaderStyling = styled.header`
     justify-content: space-between;
     align-items: center;
     height: 100%;
-    background: linear-gradient(to bottom, #fdb9ff 20%, #fafafa 100%);
+    background: linear-gradient(to bottom, #b298ff 20%, #fafafa 100%);
 
 `;
 
@@ -55,7 +55,7 @@ const NavLink = styled(Link)`
 export default function Header() {
     return (
         <HeaderStyling>
-            <StyledH2>Comparison App</StyledH2>
+            <StyledH2>CompareIt</StyledH2>
 
             <Nav>
                 <NavLink href="/">Home</NavLink>

@@ -30,9 +30,15 @@ import {Comparison} from "@/types";
 
 
         async function voteForA(){
+            if(button1Voted){ // Tapped the vote button again to unvote
+                setVoteA(false)
+                // Call the update vote to decrement voteA
+            } else{
+                setVoteA(true);
+                // Call the update vote to increment voteA
+            }
 
-            setVoteA(true);
-            // Call the update vote to increment voteA
+
             if (button2Voted){ // We previously voted for 2, but changed the vote
                 // call update vote to decrement voteB
                 setVoteB(false);
@@ -42,8 +48,14 @@ import {Comparison} from "@/types";
         }
         async function voteForB(){
 
-            setVoteB(true);
-            // Call to increment voteB
+            if (button2Voted){ // Tap the vote button again to unvote
+                setVoteB(false)
+                // Call to decrement voteB
+            } else{
+                setVoteB(true);
+                // Call to increment voteB
+            }
+
             if (button1Voted){ // We previously voted for 1, but changed vote
                 // call update vote to decrement voteA
                 setVoteA(false);
