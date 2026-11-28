@@ -94,7 +94,7 @@ export const QuestionContainer = styled.div`
 export const QuestionDiv = styled.div`
 
     margin: 0 auto;
-    width: 30%
+    width: 40%
     
 `
 

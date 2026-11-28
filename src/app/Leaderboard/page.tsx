@@ -23,7 +23,7 @@ const ComparisonCardContainer = styled.div`
     justify-content: center;
     align-items: center;
     margin: 0 auto 9% auto;
-    padding: 2%;
+    padding: 3%;
     
     background: #fafafa;
     border: transparent;
