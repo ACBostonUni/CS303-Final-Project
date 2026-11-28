@@ -5,8 +5,8 @@ import {
     QuestionContainer, QuestionDiv,
     QuestionsText,
     StyledCardDiv,
-    VoteButton,
-    VoteButtonContainer
+    VoteButton, VoteContainer,
+    VoteButtonContainer, VoteCountIndicator, VoteButtonClicked
 } from "@/Styles";
 
 {/*The comparison card component housing the 2 elements, the question, and the voting buttons which will call the fuction to update the vote count*/}
@@ -42,7 +42,7 @@ import {Comparison} from "@/types";
         }
         async function voteForB(){
 
-            setVoteB(false);
+            setVoteB(true);
             // Call to increment voteB
             if (button1Voted){ // We previously voted for 1, but changed vote
                 // call update vote to decrement voteA
@@ -89,12 +89,26 @@ import {Comparison} from "@/types";
 
 
 
-               <VoteButtonContainer>
+               <VoteContainer>
+                    <VoteCountIndicator>
+                        {votedCountA}
+                    </VoteCountIndicator>
 
-                   <VoteButton type = "button" onClick = {() => voteForA()}>Vote</VoteButton>
-                   <VoteButton type = "button" onClick = {() => voteForB()}>Vote</VoteButton>
+                   <VoteButtonContainer>
 
-               </VoteButtonContainer>
+                       {button1Voted && <VoteButtonClicked type = "button" onClick = {() => voteForA()}>Voted</VoteButtonClicked>}
+                       {!button1Voted && <VoteButton type = "button" onClick = {() => voteForA()}>Vote</VoteButton>}
+
+
+                       {button2Voted && <VoteButtonClicked type = "button" onClick = {() => voteForB()}>Voted</VoteButtonClicked>}
+                       {!button2Voted && <VoteButton type = "button" onClick = {() => voteForB()}>Vote</VoteButton>}
+
+                   </VoteButtonContainer>
+
+                   <VoteCountIndicator>
+                       {votedCountB}
+                   </VoteCountIndicator>
+               </VoteContainer>
 
             </StyledCardDiv>
 

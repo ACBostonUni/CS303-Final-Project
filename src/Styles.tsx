@@ -46,10 +46,10 @@ export const StyledSubText = styled.p`
 
 export const StyledCardDiv = styled.div`
 
-    width: 45%;
-    height: 45%;
-    padding: 1%;
-    margin: auto;
+    width: 100%;
+    height: 100%;
+    padding: 2%;
+    margin: 3% auto;
 
     background-color: #F8FCFF;
     border: darkslategray 3px solid;
@@ -58,24 +58,55 @@ export const StyledCardDiv = styled.div`
 
 `
 
+export const VoteContainer = styled.div`
+
+    width: 100%;
+    height: 43%;
+    margin: 7% auto 0 auto;
+    display: flex;
+    flex-direction: row;
+
+`
+
 export const VoteButtonContainer = styled.div`
 
-    width: 90%;
-    height: 30%;
-    margin: 9% auto 2% auto;
-
+    
+    display: flex;
+    flex-direction: row;
+    margin-top: 7%;
+    width: 50%
+    
 `
 export const VoteButton = styled.button`
     
-    width: 20%;
-    height: 30%;
+    width: 50%;
+    height: 80%;
     padding: 2%;
     
     background-color: #93dfff ;
     border: transparent;
     border-radius: 30px;
-    margin: 0 12%;
+    margin: 0 6%;
     
+    font-family: "Meiryo", sans-serif;
+    font-size: calc(4px + 1.1vw);
+    font-weight: bold;
+
+
+`
+
+
+export const VoteButtonClicked = styled.button`
+
+    width: 50%;
+    height: 80%;
+    padding: 2%;
+
+    background-color: #c793ff;
+    border: transparent;
+    border-radius: 30px;
+    margin: 0 6%;
+
     font-family: "Meiryo", sans-serif;
     font-size: calc(4px + 1.1vw);
     font-weight: bold;
@@ -88,6 +119,8 @@ export const QuestionContainer = styled.div`
     display: flex;
     flex-direction: row;
     margin: 5% auto 0 auto;
+    
+    
     
 `
 
@@ -121,4 +154,27 @@ export const QuestionsText = styled.p`
     font-family: Arial, Helvetica, sans-serif;
 
 `
+export const VoteCountIndicator = styled.div`
 
+    display: flex;
+    width: 9%;
+    height: 50%;
+
+
+    background: #80ddff;
+    border: transparent;
+    border-radius: 100%;
+
+    color: #171717;
+    font-weight: bold;
+    font-size: calc(5px + 1.2vw);
+    
+    margin: 0 auto 9% auto;
+    
+ 
+    align-items: center;
+    justify-content: center;
+
+
+
+`
