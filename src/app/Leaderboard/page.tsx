@@ -1,7 +1,11 @@
+
+
 import {StyledPageTitle, StyledSubText, TitleContainer} from "../../Styles"
 import styled from "styled-components";
 import {Comparison} from "@/types";
 import ComparisonCard from "@/Components/ComparisonCard";
+import getAllComparisons from "@/lib/getAllComparisons";
+
 const StyledMain = styled.div`
 
     align-items: center;
@@ -40,10 +44,17 @@ const ComparisonCardContainer = styled.div`
     
 
 `
+
+
+
 export default function Leaderboard(){
 
     // Fetch the array of Data.
     //
+
+
+
+
     return(
 
         <StyledMain>
@@ -67,12 +78,18 @@ export default function Leaderboard(){
             <ComparisonCardContainer>
 
                 {
+
+
                     // Map over the data, each post is a comparison type
                     //fetchedData.data.map((post: Comparison) => (
                        // <ComparisonCard key={post.id} {...post}/> // key is id, then pass over all other attributes
                     //))
 
                     // ^^^ Commented out for now, made an example data item below
+
+
+
+
                 }
 
                 <ComparisonCard id={1} optionA={"Porsche"} optionB={"Tesla"} question={"Which would you rather have?"} votedCountA={1} votedCountB={3}/>

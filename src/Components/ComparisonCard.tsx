@@ -9,12 +9,15 @@ import {
     VoteButtonContainer, VoteCountIndicator, VoteButtonClicked
 } from "@/Styles";
 
-{/*The comparison card component housing the 2 elements, the question, and the voting buttons which will call the fuction to update the vote count*/}
+import voteOnComparison from "@/lib/voteOnComparisons";
+
+
 
 import {useState} from "react";
 import {Comparison} from "@/types";
 
     // Need to take in Id, the strings of the question, and the strings of optionA and B Basically just the data type object
+    //The comparison card component housing the 2 elements, the question, and the voting buttons which will call the function to update the vote count
     export default function ComparisonCard({
                  id,
             optionA,
@@ -28,21 +31,34 @@ import {Comparison} from "@/types";
         const [button1Voted, setVoteA] = useState(false);
         const [button2Voted, setVoteB] = useState(false);
 
+        const [voteCountA, setVoteCountA ] = useState(votedCountA); // local UseState for vote count of optionA
+        const [voteCountB, setVoteCountB] = useState(votedCountB); // local UseState for vote count of optionB
+
 
         async function voteForA(){
             if(button1Voted){ // Tapped the vote button again to unvote
                 setVoteA(false)
-                // Call the update vote to decrement voteA
+                // Call the update vote to decrement voteA (We unassigned our vote)
+                setVoteCountA(voteCountA - 1);
+                await voteOnComparison(id, "A", -1);
+
             } else{
                 setVoteA(true);
                 // Call the update vote to increment voteA
-            }
+                setVoteCountA(voteCountA + 1);
 
 
-            if (button2Voted){ // We previously voted for 2, but changed the vote
-                // call update vote to decrement voteB
-                setVoteB(false);
+                if (button2Voted){ // We previously voted for 2, but changed the vote
+                    // call update vote to decrement voteB
+                    setVoteB(false);
+                    setVoteCountB(voteCountB - 1);
+                    await voteOnComparison(id, "B", -1); // decrement in Database
+
+
+                }
+                await voteOnComparison(id, "A", 1); // Increment in Database
             }
+
 
 
         }
@@ -51,17 +67,23 @@ import {Comparison} from "@/types";
             if (button2Voted){ // Tap the vote button again to unvote
                 setVoteB(false)
                 // Call to decrement voteB
+                setVoteCountB(voteCountB - 1);
+                await voteOnComparison(id, "B", -1);
             } else{
                 setVoteB(true);
                 // Call to increment voteB
+                setVoteCountB(voteCountB + 1);
+
+                if (button1Voted){ // We previously voted for A, but changed vote
+                    // call update vote to decrement voteA
+                    setVoteA(false);
+                    setVoteCountA(voteCountA - 1);
+                    await voteOnComparison(id, "A", -1);
+                }
+
+
+                await voteOnComparison(id, "B", 1);
             }
-
-            if (button1Voted){ // We previously voted for 1, but changed vote
-                // call update vote to decrement voteA
-                setVoteA(false);
-            }
-
-
         }
 
         return(
@@ -103,7 +125,7 @@ import {Comparison} from "@/types";
 
                <VoteContainer>
                     <VoteCountIndicator>
-                        {votedCountA}
+                        {voteCountA}
                     </VoteCountIndicator>
 
                    <VoteButtonContainer>
@@ -118,7 +140,7 @@ import {Comparison} from "@/types";
                    </VoteButtonContainer>
 
                    <VoteCountIndicator>
-                       {votedCountB}
+                       {voteCountB}
                    </VoteCountIndicator>
                </VoteContainer>
 
