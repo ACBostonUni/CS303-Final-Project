@@ -1,0 +1,294 @@
+"use client"
+
+import styled from "styled-components";
+
+const PageWrapper = styled.div`
+    background-color: #171717;
+    /*90% width*/
+    width: 90%;
+    /*vertical margin of (0) and horizontal margin in (auto)*/
+    margin: 0 auto;
+    /*font in form of [font-style] [font-variant] [font-weight] [font-size] [font-family]*/
+    font: normal small-caps bold calc(2px + 2vw) Arial, "Helvetica Neue", Helvetica, sans-serif;
+    /*No white spaces at the bottom*/
+    height: 90vh;
+`;
+
+const StyledSubtitle = styled.p`
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #A3A3A3;
+    margin-bottom: 3%;
+    font-variant: normal;
+    font-weight: 700;
+    font-size: calc(2px + 2vw);
+`;
+
+const PageContainer = styled.div`
+    background-color: #262626;
+    margin: 0 auto;
+    width: 95%;
+    border-radius: 20px;
+    padding: 2% 0;
+    box-sizing: border-box;
+    height: 85%;
+`;
+
+const OptionsContainerTop = styled.div`
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0 5% 1% 5%;
+    font-variant: normal;
+    font-weight: 600;
+    font-size: calc(2px + 1.5vw);
+`;
+
+const StyledOptionATop = styled.p`
+    display: inline-block;
+    background-color: #EF4444;
+    color: #F3F4F6;
+    padding: 2%;
+    border-radius: 20px;
+`;
+
+const StyledOptionBTop = styled.p`
+    display: inline-block;
+    background-color: #3B82F6;
+    color: #F3F4F6;
+    padding: 2%;
+    border-radius: 20px;
+`;
+
+const OptionsContainerMain = styled.div`
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0 5% 1% 5%;
+`;
+
+const StyledOptionAMain = styled.div`
+    background-color: #EF4444;
+    align-items: center;
+    justify-content: center;
+    padding: 1%;
+    border-radius: 20px;
+    width: 49%;
+`;
+
+const StyledRED = styled.p`
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #F3F4F6;
+    margin: 3%;
+    font-variant: normal;
+    font-weight: 600;
+    font-size: calc(2px + 2vw);
+`;
+
+const StyledInputOptionA = styled.input`
+    width: 100%;
+    border-radius: 20px;
+    background-color: #F3F4F6;
+    color: black;
+    border: none;
+    height: 10vh;
+    font-variant: normal;
+    font-weight: 400;
+    font-size: calc(2px + 1vw);
+    padding: 3%;
+    margin-bottom: 1%;
+`;
+
+const StyledOptionBMain = styled.div`
+    background-color: #3B82F6;
+    align-items: center;
+    justify-content: center;
+    padding: 1%;
+    border-radius: 20px;
+    width: 49%;
+`;
+
+const StyledBLUE = styled.p`
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #F3F4F6;
+    margin: 3%;
+    font-variant: normal;
+    font-weight: 600;
+    font-size: calc(2px + 2vw);
+`;
+
+const StyledInputOptionB = styled.input`
+    width: 100%;
+    border-radius: 20px;
+    background-color: #F3F4F6;
+    color: black;
+    border: none;
+    height: 10vh;
+    font-variant: normal;
+    font-weight: 400;
+    font-size: calc(2px + 1vw);
+    padding: 3%;
+    margin-bottom: 1%;
+`;
+
+const StyledQuestionMain = styled.div`
+    align-items: center;
+    justify-content: center;
+`;
+
+const StyledYOURQUESTION = styled.p`
+    display: flex;
+    align-items: center;
+    color: #F3F4F6;
+    margin: 2% 5% 1% 5%;
+    font-variant: normal;
+    font-weight: 600;
+    font-size: calc(2px + 1.5vw);
+`;
+
+const StyledInputQuestion = styled.input`
+    width: 90%;
+    display: block;
+    margin: auto;
+    border-radius: 20px;
+    background-color: #171717;
+    border: 2px solid #525252;
+    color: #F3F4F6;
+    height: 10vh;
+    font-variant: normal;
+    font-weight: 400;
+    font-size: calc(2px + 1vw);
+    padding: 1.5%;
+`;
+
+const StyledPostButton = styled.button`
+    width: 90%;
+    display: block;
+    margin: 1% auto 0 auto;
+    border-radius: 20px;
+    background-color: #3B82F6;
+    color: #F3F4F6;
+    border: none;
+    height: 6vh;
+    font-variant: normal;
+    font-weight: 400;
+    font-size: calc(2px + 1.5vw);
+    cursor: pointer;
+`;
+
+const StyledClearButton = styled.button`
+    width: 90%;
+    display: block;
+    margin: 1% auto 0 auto;
+    border-radius: 20px;
+    background-color: #525252;
+    color: #F3F4F6;
+    border: none;
+    height: 6vh;
+    font-variant: normal;
+    font-weight: 400;
+    font-size: calc(2px + 1.5vw);
+    cursor: pointer;
+`;
+
+const StyledLastMessage = styled.p<{$success: boolean}>`
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: ${(props) => (props.$success ? "#008000" : "#FF0000")};
+    margin: 2% auto 0 auto;
+    min-height: calc(2px + 1vw);
+    font-variant: normal;
+    font-weight: 700;
+    font-size: calc(2px + 1.5vw);
+`;
+
+import {useState} from "react";
+import createNewPost from "@/lib/createNewPost";
+
+export default function PostForm() {
+    const [optionA, setOptionA] = useState("");
+    const [optionB, setOptionB] = useState("");
+    const [question, setQuestion] = useState("");
+    const [message, setMessage] = useState("");
+    const [success, setSuccess] = useState(false);
+
+    async function handlePost() {
+        try{
+            const result = await createNewPost(optionA, optionB, question);
+            if (result.ok) {
+                setOptionA("");
+                setOptionB("");
+                setQuestion("");
+                setSuccess(true);
+                setMessage("Comparison posted");
+            } else {
+                setSuccess(false);
+                setMessage("Something went wrong");
+            }
+        } catch {
+            setSuccess(false);
+            setMessage("Something went wrong");
+        }
+    }
+
+    function handleClear(){
+        setOptionA("");
+        setOptionB("");
+        setQuestion("");
+        setMessage("");
+    }
+
+    return (
+        <PageWrapper>
+            <StyledSubtitle>CREATE YOUR OWN COMPARISON</StyledSubtitle>
+            <PageContainer>
+                <OptionsContainerTop>
+                    <StyledOptionATop>Option A</StyledOptionATop>
+                    <StyledOptionBTop>Option B</StyledOptionBTop>
+                </OptionsContainerTop>
+
+                <OptionsContainerMain>
+                    <StyledOptionAMain>
+                        <StyledRED>RED</StyledRED>
+                        <StyledInputOptionA
+                            placeholder='Enter option A... (e.g., "House")'
+                            value={optionA}
+                            onChange={(e) => setOptionA(e.target.value)}
+                        />
+                    </StyledOptionAMain>
+
+                    <StyledOptionBMain>
+                        <StyledBLUE>BLUE</StyledBLUE>
+                        <StyledInputOptionB
+                            placeholder='Enter option B... (e.g., "Apartment")'
+                            value={optionB}
+                            onChange={(e) => setOptionB(e.target.value)}
+                        />
+                    </StyledOptionBMain>
+                </OptionsContainerMain>
+
+                <StyledQuestionMain>
+                    <StyledYOURQUESTION>Your Question</StyledYOURQUESTION>
+                    <StyledInputQuestion
+                        placeholder='Enter question... (e.g., "Which one would you rather have?")'
+                        value={question}
+                        onChange={(e) => setQuestion(e.target.value)}
+                    />
+                </StyledQuestionMain>
+
+                <div>
+                    <StyledPostButton onClick={handlePost}>Post</StyledPostButton>
+                    <StyledClearButton onClick={handleClear}>Clear all</StyledClearButton>
+                </div>
+
+                <StyledLastMessage $success={success}>{message}</StyledLastMessage>
+            </PageContainer>
+        </PageWrapper>
+    );
+}
