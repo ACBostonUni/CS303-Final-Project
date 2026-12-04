@@ -3,9 +3,9 @@
 import styled from "styled-components";
 
 const PageWrapper = styled.div`
-    background-color: #171717;
+    background-color: #FAFAFA;
     /*90% width*/
-    width: 90%;
+    width: 100%;
     /*vertical margin of (0) and horizontal margin in (auto)*/
     margin: 0 auto;
     /*font in form of [font-style] [font-variant] [font-weight] [font-size] [font-family]*/
@@ -18,7 +18,7 @@ const StyledSubtitle = styled.p`
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #A3A3A3;
+    color: #262626;
     margin-bottom: 3%;
     font-variant: normal;
     font-weight: 700;
@@ -26,7 +26,7 @@ const StyledSubtitle = styled.p`
 `;
 
 const PageContainer = styled.div`
-    background-color: #262626;
+    background-color: #FFFFFF;
     margin: 0 auto;
     width: 95%;
     border-radius: 20px;
@@ -48,7 +48,7 @@ const OptionsContainerTop = styled.div`
 const StyledOptionATop = styled.p`
     display: inline-block;
     background-color: #EF4444;
-    color: #F3F4F6;
+    color: #FFFFFF;
     padding: 2%;
     border-radius: 20px;
 `;
@@ -56,7 +56,7 @@ const StyledOptionATop = styled.p`
 const StyledOptionBTop = styled.p`
     display: inline-block;
     background-color: #3B82F6;
-    color: #F3F4F6;
+    color: #FFFFFF;
     padding: 2%;
     border-radius: 20px;
 `;
@@ -91,8 +91,8 @@ const StyledRED = styled.p`
 const StyledInputOptionA = styled.input`
     width: 100%;
     border-radius: 20px;
-    background-color: #F3F4F6;
-    color: black;
+    background-color: #FFFFFF;
+    color: #262626;
     border: none;
     height: 10vh;
     font-variant: normal;
@@ -125,8 +125,8 @@ const StyledBLUE = styled.p`
 const StyledInputOptionB = styled.input`
     width: 100%;
     border-radius: 20px;
-    background-color: #F3F4F6;
-    color: black;
+    background-color: #FFFFFF;
+    color: #262626;
     border: none;
     height: 10vh;
     font-variant: normal;
@@ -144,7 +144,7 @@ const StyledQuestionMain = styled.div`
 const StyledYOURQUESTION = styled.p`
     display: flex;
     align-items: center;
-    color: #F3F4F6;
+    color: #262626;
     margin: 2% 5% 1% 5%;
     font-variant: normal;
     font-weight: 600;
@@ -156,9 +156,9 @@ const StyledInputQuestion = styled.input`
     display: block;
     margin: auto;
     border-radius: 20px;
-    background-color: #171717;
-    border: 2px solid #525252;
-    color: #F3F4F6;
+    background-color: #FAFAFA;
+    border: 2px solid #D4D4D4;
+    color: #262626;
     height: 10vh;
     font-variant: normal;
     font-weight: 400;
@@ -186,7 +186,7 @@ const StyledClearButton = styled.button`
     display: block;
     margin: 1% auto 0 auto;
     border-radius: 20px;
-    background-color: #525252;
+    background-color: #737373;
     color: #F3F4F6;
     border: none;
     height: 6vh;
@@ -200,6 +200,7 @@ const StyledLastMessage = styled.p<{$success: boolean}>`
     display: flex;
     align-items: center;
     justify-content: center;
+    /* Green for success, red for error, based on the $success prop */
     color: ${(props) => (props.$success ? "#008000" : "#FF0000")};
     margin: 2% auto 0 auto;
     min-height: calc(2px + 1vw);
@@ -212,31 +213,44 @@ import {useState} from "react";
 import createNewPost from "@/lib/createNewPost";
 
 export default function PostForm() {
+    //form field values (controlled inputs)
     const [optionA, setOptionA] = useState("");
     const [optionB, setOptionB] = useState("");
     const [question, setQuestion] = useState("");
+
+    //feedback shown to the user after posting (Comparison posted OR Something went wrong)
     const [message, setMessage] = useState("");
+
+    //controls message color, true = green, false = red
     const [success, setSuccess] = useState(false);
 
+    //sends the comparison to the backend
     async function handlePost() {
         try{
+            //calls the API helper with the three form values
             const result = await createNewPost(optionA, optionB, question);
+
             if (result.ok) {
+                //reset the form only on success so users do not lose input on failure
                 setOptionA("");
                 setOptionB("");
                 setQuestion("");
                 setSuccess(true);
                 setMessage("Comparison posted");
             } else {
+                //server responded, but with an error status
                 setSuccess(false);
                 setMessage("Something went wrong");
             }
         } catch {
+            //request failed
             setSuccess(false);
             setMessage("Something went wrong");
         }
     }
 
+    //clear all button
+    //resets all inputs and hides any status message
     function handleClear(){
         setOptionA("");
         setOptionB("");
@@ -248,12 +262,15 @@ export default function PostForm() {
         <PageWrapper>
             <StyledSubtitle>CREATE YOUR OWN COMPARISON</StyledSubtitle>
             <PageContainer>
+
+                {/* Labels above the two option boxes */}
                 <OptionsContainerTop>
                     <StyledOptionATop>Option A</StyledOptionATop>
                     <StyledOptionBTop>Option B</StyledOptionBTop>
                 </OptionsContainerTop>
 
                 <OptionsContainerMain>
+                    {/* Option A (red) input */}
                     <StyledOptionAMain>
                         <StyledRED>RED</StyledRED>
                         <StyledInputOptionA
@@ -264,6 +281,7 @@ export default function PostForm() {
                     </StyledOptionAMain>
 
                     <StyledOptionBMain>
+                        {/* Option B (blue) input */}
                         <StyledBLUE>BLUE</StyledBLUE>
                         <StyledInputOptionB
                             placeholder='Enter option B... (e.g., "Apartment")'
@@ -273,6 +291,7 @@ export default function PostForm() {
                     </StyledOptionBMain>
                 </OptionsContainerMain>
 
+                {/* The question that goes with the two options */}
                 <StyledQuestionMain>
                     <StyledYOURQUESTION>Your Question</StyledYOURQUESTION>
                     <StyledInputQuestion
@@ -282,11 +301,13 @@ export default function PostForm() {
                     />
                 </StyledQuestionMain>
 
+                {/* Action buttons */}
                 <div>
                     <StyledPostButton onClick={handlePost}>Post</StyledPostButton>
                     <StyledClearButton onClick={handleClear}>Clear all</StyledClearButton>
                 </div>
 
+                {/* Success/error feedback, colored via the $success prop */}
                 <StyledLastMessage $success={success}>{message}</StyledLastMessage>
             </PageContainer>
         </PageWrapper>

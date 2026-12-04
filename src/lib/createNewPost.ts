@@ -2,15 +2,19 @@
 
 import getCollection, {COMPARISONS_COLLECTION} from "@/db";
 
+//server action, validates the input and saves a new comparison to the database
 export default async function createNewPost(
     optionA: string,
     optionB: string,
     question: string,
 ): Promise<{ok: boolean; error?: string}>{
+
+    //remove leading/trailing whitespace so "  " counts as empty
     const a = optionA.trim();
     const b = optionB.trim();
     const q = question.trim();
 
+    //reject empty fields
     if(!a){
         return{ok: false, error: "Missing input parameter for Option A"};
     }
@@ -21,6 +25,7 @@ export default async function createNewPost(
         return{ok: false, error: "Missing input parameter for Question"};
     }
 
+    //enforce max lengths: 50 chars for options, 150 for the question
     if(a.length > 50){
         return{ok: false, error: "Input for parameter Option A is too long. Max length is 50 characters"};
     }
@@ -31,7 +36,10 @@ export default async function createNewPost(
         return{ok: false, error: "Input for parameter Question is too long. Max length is 150 characters"};
     }
 
+    //get the comparisons collection (connects to MongoDB on first use)
     const collection = await getCollection(COMPARISONS_COLLECTION);
+
+    //insert the new comparison with both vote counters starting at zero
     await collection.insertOne({
         id: Date.now(),
         optionA: a,
@@ -41,5 +49,6 @@ export default async function createNewPost(
         votedCountB: 0,
     });
 
+    //signal success to the caller
     return{ok: true};
 }
