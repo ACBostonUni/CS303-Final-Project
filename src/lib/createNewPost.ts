@@ -1,3 +1,5 @@
+//MADE BY JORGE PEREIRAS
+
 "use server"
 
 import getCollection, {COMPARISONS_COLLECTION} from "@/db";

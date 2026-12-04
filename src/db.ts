@@ -1,3 +1,5 @@
+//MADE BY JORGE PEREIRAS
+
 //used the same structure learned during discussion 9 (Nextjs 3)
 import {MongoClient, Db, Collection} from "mongodb";
 import {Comparison} from "./types";
