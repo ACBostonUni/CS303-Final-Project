@@ -167,6 +167,7 @@ export const VoteCountIndicator = styled.div`
 
     color: #171717;
     font-weight: bold;
+    font-family: Arial, Helvetica, sans-serif;
     font-size: calc(5px + 1.2vw);
     
     margin: 0 auto 9% auto;

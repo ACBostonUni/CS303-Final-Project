@@ -5,7 +5,7 @@ import {MongoClient, Db, Collection} from "mongodb";
 import {Comparison} from "./types";
 
 //connection string is read from environment variables
-const MONGO_URI = process.env.MONGO_URI;
+const MONGO_URI = process.env.MONGO_URI as string;
 
 //fail fast at startup if it is missing, instead of crashing later on the first query
 if(!MONGO_URI) {
@@ -13,7 +13,7 @@ if(!MONGO_URI) {
 }
 
 //name of the database inside the MongoDB cluster
-const DB_NAME = "comparison-app";
+const DB_NAME = "CompareIt_Database";
 
 //exported so other files can reference the collection name without hardcoding it
 export const COMPARISONS_COLLECTION = "comparison-collection";

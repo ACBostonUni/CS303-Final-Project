@@ -12,7 +12,9 @@ const PageWrapper = styled.div`
     /*font in form of [font-style] [font-variant] [font-weight] [font-size] [font-family]*/
     font: normal small-caps bold calc(2px + 2vw) Arial, "Helvetica Neue", Helvetica, sans-serif;
     /*No white spaces at the bottom*/
-    height: 90vh;
+    min-height: 100vh; /* Added this in to fix the buttons and text pushing out of the container - Austin*/ 
+    
+    padding: 3% 0;  /* Added this in so the title isn't as close to the header - Austin */
 `;
 
 const StyledSubtitle = styled.p`
@@ -34,6 +36,8 @@ const PageContainer = styled.div`
     padding: 2% 0;
     box-sizing: border-box;
     height: 85%;
+    
+   
 `;
 
 const OptionsContainerTop = styled.div`
