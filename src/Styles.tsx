@@ -54,6 +54,13 @@ export const StyledCardDiv = styled.div`
     background-color: #F8FCFF;
     border: darkslategray 3px solid;
     border-radius: 30px;
+    
+    
+    @media screen and (max-width: 800px){
+        
+        width: 90%;
+        
+    }
 
 
 `
@@ -92,7 +99,11 @@ export const VoteButton = styled.button`
     font-size: calc(4px + 1.1vw);
     font-weight: bold;
 
+    @media screen and (max-width: 800px){
+        font-size: calc(8px + 1.1vw);
 
+
+    }
 `
 
 
@@ -111,6 +122,12 @@ export const VoteButtonClicked = styled.button`
     font-size: calc(4px + 1.1vw);
     font-weight: bold;
 
+
+    @media screen and (max-width: 800px){
+        font-size: calc(8px + 1.1vw);
+
+
+    }
 
 `
 
@@ -144,6 +161,12 @@ export const OptionsText = styled.p`
     font-family: "Lucida Sans", sans-serif;
     font-weight: bold;
     
+    @media screen and (max-width: 800px){
+        font-size: calc(20px + 2vw);
+        
+        
+    }
+    
     
 `
 
@@ -152,6 +175,11 @@ export const QuestionsText = styled.p`
     color: #171717;
     font-size: calc(4px + 1.1vw);
     font-family: Arial, Helvetica, sans-serif;
+    
+    
+    @media screen and (max-width: 800px) {
+        font-size: calc(10px + 2vw);
+    }
 
 `
 export const VoteCountIndicator = styled.div`
@@ -175,6 +203,12 @@ export const VoteCountIndicator = styled.div`
  
     align-items: center;
     justify-content: center;
+    
+    
+    @media screen and (max-width: 800px) {
+        
+        font-size: calc(10px + 2vw);
+    }
 
 
 
