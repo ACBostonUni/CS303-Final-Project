@@ -6,7 +6,7 @@ import {
     QuestionsText,
     StyledCardDiv,
     VoteButton, VoteContainer,
-    VoteButtonContainer, VoteCountIndicator, VoteButtonClicked
+    VoteButtonContainer, VoteCountIndicatorRed, VoteCountIndicatorBlue, VoteButtonClicked
 } from "@/Styles";
 
 import voteOnComparison from "@/lib/voteOnComparisons";
@@ -145,9 +145,9 @@ import {Comparison} from "@/types";
 
 
                <VoteContainer>
-                    <VoteCountIndicator>
+                    <VoteCountIndicatorRed>
                         {voteCountA}
-                    </VoteCountIndicator>
+                    </VoteCountIndicatorRed>
 
                    <VoteButtonContainer>
 
@@ -160,9 +160,9 @@ import {Comparison} from "@/types";
 
                    </VoteButtonContainer>
 
-                   <VoteCountIndicator>
+                   <VoteCountIndicatorBlue>
                        {voteCountB}
-                   </VoteCountIndicator>
+                   </VoteCountIndicatorBlue>
                </VoteContainer>
 
             </StyledCardDiv>

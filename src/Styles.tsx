@@ -184,7 +184,7 @@ export const QuestionsText = styled.p`
     }
 
 `
-export const VoteCountIndicator = styled.div`
+export const VoteCountIndicatorBlue = styled.div`
 
     display: flex;
     width: 9%;
@@ -213,6 +213,36 @@ export const VoteCountIndicator = styled.div`
         width: 10.5%;
     }
 
+    
+
+`
+
+export const VoteCountIndicatorRed = styled.div`
+
+    display: flex;
+    width: 9%;
+    height: 50%;
 
 
+    background: #ff8080;
+    border: transparent;
+    border-radius: 100%;
+
+    color: #171717;
+    font-weight: bold;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: calc(5px + 1.2vw);
+
+    margin: 0 auto 9% auto;
+
+
+    align-items: center;
+    justify-content: center;
+
+
+    @media screen and (max-width: 800px) {
+
+        font-size: calc(10px + 2vw);
+        width: 10.5%;
+    }
 `
