@@ -12,9 +12,11 @@ const PageWrapper = styled.div`
     /*font in form of [font-style] [font-variant] [font-weight] [font-size] [font-family]*/
     font: normal small-caps bold calc(2px + 2vw) Arial, "Helvetica Neue", Helvetica, sans-serif;
     /*No white spaces at the bottom*/
-    min-height: 100vh; /* Added this in to fix the buttons and text pushing out of the container - Austin*/ 
-    
-    padding: 3% 0;  /* Added this in so the title isn't as close to the header - Austin */
+    min-height: 100vh;
+    padding: 3% 0;
+    @media screen and (max-width: 800px){
+        font-size: calc(2px + 4vw)
+    }
 `;
 
 const StyledSubtitle = styled.p`
@@ -26,6 +28,9 @@ const StyledSubtitle = styled.p`
     font-variant: normal;
     font-weight: 700;
     font-size: calc(2px + 2vw);
+    @media screen and (max-width: 800px){
+        font-size: calc(2px + 4vw)
+    }
 `;
 
 const PageContainer = styled.div`
@@ -36,8 +41,6 @@ const PageContainer = styled.div`
     padding: 2% 0;
     box-sizing: border-box;
     height: 85%;
-    
-   
 `;
 
 const OptionsContainerTop = styled.div`
@@ -48,6 +51,9 @@ const OptionsContainerTop = styled.div`
     font-variant: normal;
     font-weight: 600;
     font-size: calc(2px + 1.5vw);
+    @media screen and (max-width: 800px){
+        display: none;
+    }
 `;
 
 const StyledOptionATop = styled.p`
@@ -71,6 +77,10 @@ const OptionsContainerMain = styled.div`
     justify-content: space-between;
     align-items: center;
     margin: 0 5% 1% 5%;
+    @media screen and (max-width: 800px){
+        flex-direction: column;
+        justify-content: center;
+    }
 `;
 
 const StyledOptionAMain = styled.div`
@@ -80,6 +90,10 @@ const StyledOptionAMain = styled.div`
     padding: 1%;
     border-radius: 20px;
     width: 49%;
+    @media screen and (max-width: 800px){
+        width: 100%;
+        margin-bottom: 2%;
+    }
 `;
 
 const StyledRED = styled.p`
@@ -91,6 +105,9 @@ const StyledRED = styled.p`
     font-variant: normal;
     font-weight: 600;
     font-size: calc(2px + 2vw);
+    @media screen and (max-width: 800px){
+        font-size: calc(2px + 4vw)
+    }
 `;
 
 const StyledInputOptionA = styled.input`
@@ -105,6 +122,9 @@ const StyledInputOptionA = styled.input`
     font-size: calc(2px + 1vw);
     padding: 3%;
     margin-bottom: 1%;
+    @media screen and (max-width: 800px){
+        font-size: calc(2px + 2vw)
+    }
 `;
 
 const StyledOptionBMain = styled.div`
@@ -114,6 +134,9 @@ const StyledOptionBMain = styled.div`
     padding: 1%;
     border-radius: 20px;
     width: 49%;
+    @media screen and (max-width: 800px){
+        width: 100%;
+    }
 `;
 
 const StyledBLUE = styled.p`
@@ -125,6 +148,9 @@ const StyledBLUE = styled.p`
     font-variant: normal;
     font-weight: 600;
     font-size: calc(2px + 2vw);
+    @media screen and (max-width: 800px){
+        font-size: calc(2px + 4vw)
+    }
 `;
 
 const StyledInputOptionB = styled.input`
@@ -139,6 +165,9 @@ const StyledInputOptionB = styled.input`
     font-size: calc(2px + 1vw);
     padding: 3%;
     margin-bottom: 1%;
+    @media screen and (max-width: 800px){
+        font-size: calc(2px + 2vw)
+    }
 `;
 
 const StyledQuestionMain = styled.div`
@@ -154,6 +183,9 @@ const StyledYOURQUESTION = styled.p`
     font-variant: normal;
     font-weight: 600;
     font-size: calc(2px + 1.5vw);
+    @media screen and (max-width: 800px){
+        font-size: calc(2px + 3vw)
+    }
 `;
 
 const StyledInputQuestion = styled.input`
@@ -169,6 +201,9 @@ const StyledInputQuestion = styled.input`
     font-weight: 400;
     font-size: calc(2px + 1vw);
     padding: 1.5%;
+    @media screen and (max-width: 800px){
+        font-size: calc(2px + 2vw)
+    }
 `;
 
 const StyledPostButton = styled.button`
@@ -184,6 +219,9 @@ const StyledPostButton = styled.button`
     font-weight: 400;
     font-size: calc(2px + 1.5vw);
     cursor: pointer;
+    @media screen and (max-width: 800px){
+        font-size: calc(2px + 3vw)
+    }
 `;
 
 const StyledClearButton = styled.button`
@@ -199,6 +237,9 @@ const StyledClearButton = styled.button`
     font-weight: 400;
     font-size: calc(2px + 1.5vw);
     cursor: pointer;
+    @media screen and (max-width: 800px){
+        font-size: calc(2px + 3vw)
+    }
 `;
 
 const StyledLastMessage = styled.p<{$success: boolean}>`
@@ -212,6 +253,9 @@ const StyledLastMessage = styled.p<{$success: boolean}>`
     font-variant: normal;
     font-weight: 700;
     font-size: calc(2px + 1.5vw);
+    @media screen and (max-width: 800px){
+        font-size: calc(2px + 3vw)
+    }
 `;
 
 import {useState} from "react";
