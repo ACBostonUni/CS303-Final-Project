@@ -7,7 +7,7 @@ import {
     StyledCardDiv,
     VoteButton, VoteContainer,
     VoteButtonContainer, VoteCountIndicator, VoteButtonClicked
-} from "@/Styles";
+} from "@/ComparisonCardStyles";
 
 import voteOnComparison from "@/lib/voteOnComparisons";
 
@@ -15,6 +15,9 @@ import voteOnComparison from "@/lib/voteOnComparisons";
 
 import {useEffect, useState} from "react";
 import {Comparison} from "@/types";
+
+
+
 
     // Need to take in id, the strings of the question, and the strings of optionA and B Basically just the data type object
     //The comparison card component housing the 2 elements, the question, and the voting buttons which will call the function to update the vote count
@@ -24,7 +27,8 @@ import {Comparison} from "@/types";
             optionB,
             question,
             votedCountA,
-            votedCountB
+            votedCountB,
+
     }: Comparison) {
 
 

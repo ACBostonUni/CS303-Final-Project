@@ -2,7 +2,7 @@
 
 "use client"
 
-import {StyledPageTitle, StyledSubText, TitleContainer} from "../Styles"
+import {StyledPageTitle, StyledSubText, TitleContainer} from "../ComparisonCardStyles"
 import styled from "styled-components";
 import {Comparison} from "@/types";
 import ComparisonCard from "@/Components/ComparisonCard";
@@ -76,11 +76,12 @@ export default function LeaderBoardUI({ postsArray }: { postsArray: Comparison[]
 
 
             <ComparisonCardContainer>
-
                 {
                     // Map over the data, each post is a comparison type
                     postsArray.map((post: Comparison) => (
-                    <ComparisonCard key={post.id} {...post}/> // key is id, then pass over all other remaining attributes
+
+
+                    <ComparisonCard  key={post.id} {...post}/> // key is id, then pass over all other remaining attributes
                     ))
                 }
             </ComparisonCardContainer>
