@@ -24,7 +24,7 @@ const StyledH2 = styled.h2`
         
     }
     
-    @media screen and (max-width: 360px) {
+    @media screen and (max-width: 410px) {
 
         font-size: 150%;
     }
@@ -52,7 +52,7 @@ const NavLink = styled(Link)`
 
     }
 
-    @media screen and (max-width: 360px) {
+    @media screen and (max-width: 410px) {
 
         font-size: 75%;
     }
