@@ -163,7 +163,7 @@ export const OptionsText = styled.p`
     font-weight: bold;
     
     @media screen and (max-width: 800px){
-        font-size: calc(11px + 2vw);
+        font-size: calc(10px + 2vw);
         
         
     }
@@ -179,7 +179,7 @@ export const QuestionsText = styled.p`
     
     
     @media screen and (max-width: 800px) {
-        font-size: calc(9px + 2vw);
+        font-size: calc(8px + 2vw);
     }
 
 `
