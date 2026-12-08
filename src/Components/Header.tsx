@@ -20,7 +20,7 @@ const StyledH2 = styled.h2`
     color: #171717;
     @media screen and (max-width: 800px) {
         
-        font-size: 225%;
+        font-size: 200%;
         
     }
 `;
