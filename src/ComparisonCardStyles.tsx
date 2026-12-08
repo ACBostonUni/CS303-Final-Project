@@ -210,7 +210,7 @@ export const VoteCountIndicator = styled.div`
     @media screen and (max-width: 800px) {
         
         font-size: calc(10px + 2vw);
-        width: 11%;
+        width: 10.5%;
     }
 
 
