@@ -9,6 +9,7 @@ import { Suspense } from "react";
 
 // async function that awaits the getAllComparisons, so we aren't stuck waiting at render time.
 async function LeaderboardContent() {
+    "use cache"
     const fetchedPosts = await getAllComparisons();
     return <LeaderBoardUI postsArray={fetchedPosts} />;
 }
