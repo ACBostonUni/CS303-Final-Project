@@ -310,7 +310,7 @@ export default function PostForm() {
 
     return (
         <PageWrapper>
-            <StyledSubtitle>CREATE YOUR OWN COMPARISON</StyledSubtitle>
+            <StyledSubtitle>Create Your Own Comparison!</StyledSubtitle>
             <PageContainer>
 
                 {/* Labels above the two option boxes */}
