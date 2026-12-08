@@ -20,8 +20,13 @@ const StyledH2 = styled.h2`
     color: #171717;
     @media screen and (max-width: 800px) {
         
-        font-size: 190%;
+        font-size: 200%;
         
+    }
+    
+    @media screen and (max-width: 360px) {
+
+        font-size: 150%;
     }
 `;
 
@@ -45,6 +50,11 @@ const NavLink = styled(Link)`
         font-size: 90%;
         margin: 1% 3%;
 
+    }
+
+    @media screen and (max-width: 360px) {
+
+        font-size: 75%;
     }
 
     &:hover {
