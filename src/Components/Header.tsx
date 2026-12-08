@@ -58,7 +58,7 @@ export default function Header() {
             <StyledH2>CompareIt</StyledH2>
 
             <Nav>
-                <NavLink href="/">Home</NavLink>
+                <NavLink href="/">Create A Post</NavLink>
                 <NavLink href="/Leaderboard">Leaderboard</NavLink>
             </Nav>
         </HeaderStyling>
