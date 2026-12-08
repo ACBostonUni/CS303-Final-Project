@@ -3,7 +3,7 @@
 "use server"
 
 import getCollection, {COMPARISONS_COLLECTION} from "@/db";
-
+import { revalidatePath } from "next/cache"; // Added so that everytime a change is made, we rerender the leaderboard, otherwise it is cached to avoid the build time errors with new Date - Austin C
 //server action, validates the input and saves a new comparison to the database
 export default async function createNewPost(
     optionA: string,
@@ -50,7 +50,7 @@ export default async function createNewPost(
         votedCountA: 0,
         votedCountB: 0,
     });
-
+    revalidatePath("/Leaderboard"); // Revalidate the Leaderboard so that we get fresh data shown. It is cached so without doing this it would show stale data even on refresh.
     //signal success to the caller
     return{ok: true};
 }

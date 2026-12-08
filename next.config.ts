@@ -8,7 +8,7 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   reactCompiler: true,
-
+  experimental: { staleTimes: { dynamic: 30 } } // I added this because I do not like the suspense running every single time
 };
 
 export default nextConfig;
