@@ -58,7 +58,8 @@ export const StyledCardDiv = styled.div`
     
     @media screen and (max-width: 800px){
         
-        width: 92%;
+        width: 94%;
+        height: 98%;
         
     }
 
