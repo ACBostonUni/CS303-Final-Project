@@ -27,7 +27,7 @@ import {Comparison} from "@/types";
             optionB,
             question,
             votedCountA,
-            votedCountB,
+            votedCountB
 
     }: Comparison) {
 
