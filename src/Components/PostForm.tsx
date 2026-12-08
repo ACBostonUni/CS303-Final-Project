@@ -217,6 +217,7 @@ const StyledLastMessage = styled.p<{$success: boolean}>`
 import {useState} from "react";
 import createNewPost from "@/lib/createNewPost";
 
+
 export default function PostForm() {
     //form field values (controlled inputs)
     const [optionA, setOptionA] = useState("");
@@ -314,6 +315,8 @@ export default function PostForm() {
 
                 {/* Success/error feedback, colored via the $success prop */}
                 <StyledLastMessage $success={success}>{message}</StyledLastMessage>
+
+
             </PageContainer>
         </PageWrapper>
     );
