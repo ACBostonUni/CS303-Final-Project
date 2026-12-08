@@ -101,7 +101,7 @@ export const VoteButton = styled.button`
 
     @media screen and (max-width: 800px){
         font-size: calc(8px + 1.1vw);
-
+        width: 55%;
 
     }
 `
@@ -125,6 +125,7 @@ export const VoteButtonClicked = styled.button`
 
     @media screen and (max-width: 800px){
         font-size: calc(8px + 1.1vw);
+        width: 55%;
 
 
     }
@@ -208,6 +209,7 @@ export const VoteCountIndicator = styled.div`
     @media screen and (max-width: 800px) {
         
         font-size: calc(10px + 2vw);
+        width: 12%;
     }
 
 
