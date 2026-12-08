@@ -224,7 +224,7 @@ export const VoteCountIndicatorRed = styled.div`
     height: 50%;
 
 
-    background: #ff8080;
+    background: #ff7171;
     border: transparent;
     border-radius: 100%;
 
