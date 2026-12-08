@@ -79,8 +79,6 @@ export default function LeaderBoardUI({ postsArray }: { postsArray: Comparison[]
                 {
                     // Map over the data, each post is a comparison type
                     postsArray.map((post: Comparison) => (
-
-
                     <ComparisonCard  key={post.id} {...post}/> // key is id, then pass over all other remaining attributes
                     ))
                 }
