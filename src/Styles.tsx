@@ -162,7 +162,7 @@ export const OptionsText = styled.p`
     font-weight: bold;
     
     @media screen and (max-width: 800px){
-        font-size: calc(20px + 2vw);
+        font-size: calc(12px + 2vw);
         
         
     }
