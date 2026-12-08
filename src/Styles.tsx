@@ -3,7 +3,7 @@ import styled from "styled-components"
 {/* This is the shared styles file across the application. Any page can pull the same styles */}
 // Made by Austin Camanez
 
-
+/* */
 export const TitleContainer = styled.div`
 
   text-align: center;
@@ -19,7 +19,7 @@ export const TitleContainer = styled.div`
 export const StyledPageTitle = styled.h2`
   
   font-weight: bold;
-  font-family: "DEM-MO-Proportional", sans-serif;
+  font-family: sans-serif;
     color: #171717;
   font-size: calc(11px + 2vw);
   margin: 0.5% auto 2.5% auto;

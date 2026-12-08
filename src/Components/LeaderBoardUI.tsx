@@ -2,7 +2,7 @@
 
 "use client"
 
-import {StyledPageTitle, StyledSubText, TitleContainer} from "../ComparisonCardStyles"
+import {StyledPageTitle, StyledSubText, TitleContainer} from "../Styles"
 import styled from "styled-components";
 import {Comparison} from "@/types";
 import ComparisonCard from "@/Components/ComparisonCard";
@@ -52,7 +52,7 @@ const ComparisonCardContainer = styled.div`
 
 // New file but same concept, we are passing the returned Posts array from MongoDB and then mapping over it
 
-                            // Grab the postsArray from the props    // Assert postsArray is an array of Comparison objects
+// Grab the postsArray from the props               // Assert postsArray is an array of Comparison objects
 export default function LeaderBoardUI({ postsArray }: { postsArray: Comparison[] }){
 
     return(

@@ -7,7 +7,7 @@ import {
     StyledCardDiv,
     VoteButton, VoteContainer,
     VoteButtonContainer, VoteCountIndicator, VoteButtonClicked
-} from "@/ComparisonCardStyles";
+} from "@/Styles";
 
 import voteOnComparison from "@/lib/voteOnComparisons";
 
@@ -32,17 +32,17 @@ import {Comparison} from "@/types";
     }: Comparison) {
 
 
-        const [button1Voted, setVoteA] = useState(false);
-        const [button2Voted, setVoteB] = useState(false);
+        const [button1Voted, setVoteA] = useState(false); // Track if optionA voted
+        const [button2Voted, setVoteB] = useState(false); // Track if optionB voted
 
         const [voteCountA, setVoteCountA ] = useState(votedCountA); // local UseState for vote count of optionA
         const [voteCountB, setVoteCountB] = useState(votedCountB); // local UseState for vote count of optionB
 
-        useEffect(() => {
+        useEffect(() => { // useEffect to track if a user previously voted. so vote state saved even on refresh
 
 
             queueMicrotask(() => { // Here to stop the ESLint Error. runs async right after the mount pass finishes
-                                        // Direct State updates inside the useEffect force the comp to render twice on load
+                                        // while running fast enough (before the browser paints the screen) that the user never sees a visual flicker.
 
                 const voted = localStorage.getItem(`card_${id}`)
                 if(voted === "A"){
@@ -55,28 +55,27 @@ import {Comparison} from "@/types";
 
 
 
-        }, [id]); // passing in id Stops the storage check from re-running unnecessarily
+        }, [id]); // passing in id because having a dependency array at all is what stops it from running after every single render.
+            // ensures the storage check re-runs whenever that component represents a different comparison.
 
         async function voteForA(){
             if(button1Voted){ // Tapped the vote button again to unvote
                 setVoteA(false)
                 // Call the update vote to decrement voteA (We unassigned our vote)
                 setVoteCountA(voteCountA - 1);
-                localStorage.removeItem(`card_${id}`);
-                await voteOnComparison(id, "A", -1);
+                localStorage.removeItem(`card_${id}`); // Log in local storage that we unvoted for A on this comparison
+                await voteOnComparison(id, "A", -1); // Update DB
 
-            } else{
+            } else{ // Update a +1 vote because we haven't voted for A yet.
                 setVoteA(true);
-                setVoteCountA(voteCountA + 1);
-                localStorage.setItem(`card_${id}`, "A");
+                setVoteCountA(voteCountA + 1); // increment locally so the user sees it instantly
+                localStorage.setItem(`card_${id}`, "A"); // Log in local storage that we voted for A on this comparison
 
                 if (button2Voted){ // We previously voted for 2, but changed the vote
                     // call update vote to decrement voteB
-                    setVoteB(false);
-                    setVoteCountB(voteCountB - 1);
-                    await voteOnComparison(id, "B", -1); // decrement in Database
-
-
+                    setVoteB(false); // now not voting for B, because we switched to A
+                    setVoteCountB(voteCountB - 1); // local count
+                    await voteOnComparison(id, "B", -1); // decrement in DB option B because we voted for A
                 }
                 await voteOnComparison(id, "A", 1); // Increment in Database
             }
@@ -90,20 +89,19 @@ import {Comparison} from "@/types";
                 setVoteB(false)
                 // Call to decrement voteB
                 setVoteCountB(voteCountB - 1);
-                localStorage.removeItem(`card_${id}`);
+                localStorage.removeItem(`card_${id}`); // Log in local storage that we unvoted for B on this comparison
                 await voteOnComparison(id, "B", -1);
             } else{
                 setVoteB(true);
                 // Call to increment voteB
-                setVoteCountB(voteCountB + 1);
-                localStorage.setItem(`card_${id}`, "B");
+                setVoteCountB(voteCountB + 1); // increment locally so the user sees it instantly
+                localStorage.setItem(`card_${id}`, "B"); // Log in local storage that we voted for B on this comparison
                 if (button1Voted){ // We previously voted for A, but changed vote
                     // call update vote to decrement voteA
                     setVoteA(false);
-                    setVoteCountA(voteCountA - 1);
-                    await voteOnComparison(id, "A", -1);
+                    setVoteCountA(voteCountA - 1); // decrement locally so the user sees it instantly
+                    await voteOnComparison(id, "A", -1); // decrement A count in DB because we switched our vote to B
                 }
-
 
                 await voteOnComparison(id, "B", 1);
             }

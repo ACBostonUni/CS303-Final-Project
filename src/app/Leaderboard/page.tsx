@@ -7,6 +7,7 @@ import LeaderBoardUI from "@/Components/LeaderBoardUI";
 
 import type { Metadata } from 'next';
 
+// Page title
 export const metadata: Metadata = {
     title: 'Leaderboard',
 };
@@ -16,7 +17,7 @@ async function LeaderboardContent() {
                 // When Mongo opens a connection pool, it internally creates timestamps using the system clock,
                 // NextJs tries to prerender routes, however, it detects this code reading the system clock, which introduces non-determinism (ambiguity)
 
-    const fetchedPosts = await getAllComparisons();
+    const fetchedPosts = await getAllComparisons(); // grab the Array of all ComparisonPosts from Db
     return <LeaderBoardUI postsArray={fetchedPosts} />;
 }
 
