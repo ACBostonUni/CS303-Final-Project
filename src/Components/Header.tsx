@@ -42,7 +42,7 @@ const NavLink = styled(Link)`
 
     @media screen and (max-width: 800px) {
 
-        font-size: 110%;
+        font-size: 90%;
         margin: 1% 3%;
 
     }
