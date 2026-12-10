@@ -21,6 +21,8 @@ import {Comparison} from "@/types";
 
     // Need to take in id, the strings of the question, and the strings of optionA and B Basically just the data type object
     //The comparison card component housing the 2 elements, the question, and the voting buttons which will call the function to update the vote count
+
+    // local storage is used to make sure that a singular client only votes once.
     export default function ComparisonCard({
                  id,
             optionA,
