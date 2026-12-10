@@ -1,3 +1,5 @@
+// Made by Jiwon Youn
+
 import getCollection, { COMPARISONS_COLLECTION } from "@/db";
 import { Comparison } from "@/types";
 
@@ -19,6 +21,7 @@ export default async function getAllComparisons(): Promise<Comparison[]> {
             }
         )
     );
+
     // return the comparisons in reverse order to show the latest posts at the top
     return comparisons.reverse();
 }
